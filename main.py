@@ -15,6 +15,31 @@ import tempfile
 import shutil
 import tkinter as tk
 
+# ============ MODERN COLOR SCHEME ============
+COLORS = {
+    'primary': '#6366F1',           # Indigo
+    'primary_hover': '#4F46E5',     # Darker Indigo
+    'secondary': '#0EA5E9',         # Sky Blue
+    'secondary_hover': '#0284C7',   # Darker Sky Blue
+    'success': '#10B981',           # Emerald
+    'success_hover': '#059669',     # Darker Emerald
+    'danger': '#EF4444',            # Red
+    'danger_hover': '#DC2626',      # Darker Red
+    'warning': '#F59E0B',           # Amber
+    'purple': '#8B5CF6',            # Purple
+    'purple_hover': '#7C3AED',      # Darker Purple
+    'dark_bg': '#0F172A',           # Slate 900
+    'dark_card': '#1E293B',         # Slate 800
+    'dark_card_hover': '#334155',   # Slate 700
+    'dark_input': '#0F172A',        # Slate 900
+    'dark_border': '#475569',       # Slate 600
+    'text_primary': '#F8FAFC',      # Slate 50
+    'text_secondary': '#94A3B8',    # Slate 400
+    'text_muted': '#64748B',        # Slate 500
+    'header_bg': '#1E1B4B',         # Indigo 950
+    'accent': '#22D3EE',            # Cyan
+}
+
 CONFIG_FILE = os.path.join(os.getenv("APPDATA"), "SamaKarbalaTool", "config.ini")
 os.makedirs(os.path.dirname(CONFIG_FILE), exist_ok=True)
 ENCODED_USERNAME = b'c3Nsb3Jr'
@@ -44,8 +69,9 @@ def save_login_state():
 def prompt_login():
     login_window = ctk.CTk()
     login_window.title("Central Poultry Lab - Authentication")
-    login_window.geometry("450x550")
+    login_window.geometry("480x620")
     login_window.resizable(False, False)
+    login_window.configure(fg_color=COLORS['dark_bg'])
     
     # Center window
     login_window.update_idletasks()
@@ -58,28 +84,44 @@ def prompt_login():
     login_status = ctk.StringVar()
     login_result = {"success": False}
 
-    # Header with gradient effect
-    header_frame = ctk.CTkFrame(login_window, fg_color="#1e3a5f", corner_radius=0, height=120)
+    # Header with modern design
+    header_frame = ctk.CTkFrame(login_window, fg_color=COLORS['header_bg'], corner_radius=0, height=150)
     header_frame.pack(fill="x", pady=0)
     header_frame.pack_propagate(False)
     
-    ctk.CTkLabel(header_frame, text="🏥", font=("Arial", 40)).pack(pady=(20, 0))
+    # Icon circle
+    icon_frame = ctk.CTkFrame(header_frame, fg_color=COLORS['primary'], corner_radius=40, width=80, height=80)
+    icon_frame.pack(pady=(25, 10))
+    icon_frame.pack_propagate(False)
+    ctk.CTkLabel(icon_frame, text="", font=("Segoe UI Emoji", 36)).place(relx=0.5, rely=0.5, anchor="center")
+    
     ctk.CTkLabel(header_frame, text="Central Poultry Lab", 
-                 font=("Arial", 20, "bold"), text_color="white").pack()
+                 font=("Segoe UI", 22, "bold"), text_color=COLORS['text_primary']).pack()
     ctk.CTkLabel(header_frame, text="Sama Karbala Company", 
-                 font=("Arial", 11), text_color="#B0C4DE").pack()
+                 font=("Segoe UI", 11), text_color=COLORS['text_muted']).pack()
 
-    # Login form
-    form_frame = ctk.CTkFrame(login_window, fg_color="transparent")
-    form_frame.pack(pady=30, padx=40, fill="both", expand=True)
+    # Login form card
+    form_card = ctk.CTkFrame(login_window, fg_color=COLORS['dark_card'], corner_radius=20)
+    form_card.pack(pady=25, padx=40, fill="both", expand=True)
 
-    ctk.CTkLabel(form_frame, text="Username", font=("Arial", 12), anchor="w").pack(fill="x", pady=(10, 5))
-    user_entry = ctk.CTkEntry(form_frame, height=40, placeholder_text="Enter username")
-    user_entry.pack(fill="x", pady=(0, 15))
+    ctk.CTkLabel(form_card, text="Sign In", font=("Segoe UI", 20, "bold"), 
+                 text_color=COLORS['text_primary']).pack(pady=(30, 5))
+    ctk.CTkLabel(form_card, text="Enter your credentials to continue", 
+                 font=("Segoe UI", 11), text_color=COLORS['text_muted']).pack(pady=(0, 25))
 
-    ctk.CTkLabel(form_frame, text="Password", font=("Arial", 12), anchor="w").pack(fill="x", pady=(0, 5))
-    pass_entry = ctk.CTkEntry(form_frame, height=40, show="●", placeholder_text="Enter password")
-    pass_entry.pack(fill="x", pady=(0, 20))
+    ctk.CTkLabel(form_card, text="Username", font=("Segoe UI", 12, "bold"), 
+                 text_color=COLORS['text_secondary'], anchor="w").pack(fill="x", padx=30, pady=(0, 5))
+    user_entry = ctk.CTkEntry(form_card, height=50, placeholder_text="Enter username",
+                               fg_color=COLORS['dark_input'], border_color=COLORS['dark_border'],
+                               border_width=2, corner_radius=12, font=("Segoe UI", 12))
+    user_entry.pack(fill="x", padx=30, pady=(0, 15))
+
+    ctk.CTkLabel(form_card, text="Password", font=("Segoe UI", 12, "bold"), 
+                 text_color=COLORS['text_secondary'], anchor="w").pack(fill="x", padx=30, pady=(0, 5))
+    pass_entry = ctk.CTkEntry(form_card, height=50, show="", placeholder_text="Enter password",
+                               fg_color=COLORS['dark_input'], border_color=COLORS['dark_border'],
+                               border_width=2, corner_radius=12, font=("Segoe UI", 12))
+    pass_entry.pack(fill="x", padx=30, pady=(0, 25))
     
     def try_login():
         if user_entry.get() == USERNAME and pass_entry.get() == PASSWORD:
@@ -89,16 +131,17 @@ def prompt_login():
         else:
             login_status.set("Invalid credentials. Contact Ali Hassan\nEmail: alihas634827@gmail.com")
             pass_entry.delete(0, 'end')
-            pass_entry.configure(border_color="#ff4444")
+            pass_entry.configure(border_color=COLORS['danger'])
     
     pass_entry.bind("<Return>", lambda e: try_login())
 
-    ctk.CTkButton(form_frame, text="Login", command=try_login, height=45, 
-                  font=("Arial", 14, "bold"), fg_color="#1e3a5f", hover_color="#2d5a8f").pack(fill="x", pady=(0, 10))
+    ctk.CTkButton(form_card, text="Sign In", command=try_login, height=50, 
+                  font=("Segoe UI", 14, "bold"), fg_color=COLORS['primary'], 
+                  hover_color=COLORS['primary_hover'], corner_radius=12).pack(fill="x", padx=30, pady=(0, 15))
     
-    status_label = ctk.CTkLabel(form_frame, textvariable=login_status, text_color="#ff4444", 
-                                font=("Arial", 10), wraplength=300)
-    status_label.pack(pady=10)
+    status_label = ctk.CTkLabel(form_card, textvariable=login_status, text_color=COLORS['danger'], 
+                                font=("Segoe UI", 10), wraplength=300)
+    status_label.pack(pady=(0, 20))
 
     login_window.mainloop()
     return login_result["success"]
@@ -322,108 +365,162 @@ if __name__ == "__main__":
     # Set geometry with calculated size and position
     root.geometry(f'{window_width}x{window_height}+{x}+{y}')
     
-    root.configure(bg="#1a1a1a")
+    root.configure(bg=COLORS['dark_bg'])
 
-    # === Professional Header ===
-    header = ctk.CTkFrame(root, fg_color=("#2b5278", "#1e3a5f"), height=80, corner_radius=0)
+    # === Professional Header with Modern Design ===
+    header = ctk.CTkFrame(root, fg_color=COLORS['header_bg'], height=90, corner_radius=0)
     header.pack(fill="x", padx=0, pady=0)
     header.pack_propagate(False)
     
     header_content = ctk.CTkFrame(header, fg_color="transparent")
-    header_content.pack(fill="both", expand=True, padx=30, pady=15)
+    header_content.pack(fill="both", expand=True, padx=40, pady=15)
     
+    # Left side - Logo and title
     title_frame = ctk.CTkFrame(header_content, fg_color="transparent")
-    title_frame.pack(side="left")
+    title_frame.pack(side="left", fill="y")
     
-    ctk.CTkLabel(title_frame, text="🏥 Central Poultry Lab", 
-                 font=("Segoe UI", 24, "bold"), text_color="white").pack(anchor="w")
-    ctk.CTkLabel(title_frame, text="Certificate Management System • Sama Karbala Company", 
-                 font=("Segoe UI", 11), text_color="#B0C4DE").pack(anchor="w")
+    logo_container = ctk.CTkFrame(title_frame, fg_color="transparent")
+    logo_container.pack(side="left", padx=(0, 15))
+    
+    logo_bg = ctk.CTkFrame(logo_container, fg_color=COLORS['primary'], corner_radius=15, width=55, height=55)
+    logo_bg.pack()
+    logo_bg.pack_propagate(False)
+    ctk.CTkLabel(logo_bg, text="🔬", font=("Segoe UI Emoji", 26)).place(relx=0.5, rely=0.5, anchor="center")
+    
+    text_frame = ctk.CTkFrame(title_frame, fg_color="transparent")
+    text_frame.pack(side="left", fill="y", pady=5)
+    
+    ctk.CTkLabel(text_frame, text="Certificate Manager Pro", 
+                 font=("Segoe UI", 26, "bold"), text_color=COLORS['text_primary']).pack(anchor="w")
+    ctk.CTkLabel(text_frame, text="Central Poultry Lab  •  Sama Karbala Company", 
+                 font=("Segoe UI", 11), text_color=COLORS['text_muted']).pack(anchor="w")
+
+    # Right side - Status badge
+    status_frame = ctk.CTkFrame(header_content, fg_color="transparent")
+    status_frame.pack(side="right", fill="y", pady=15)
+    
+    status_badge = ctk.CTkFrame(status_frame, fg_color=COLORS['success'], corner_radius=20, height=36)
+    status_badge.pack()
+    ctk.CTkLabel(status_badge, text="  ● System Ready  ", font=("Segoe UI", 11, "bold"), 
+                 text_color="white").pack(padx=15, pady=8)
 
     # === Main Content Area ===
-    main_container = ctk.CTkFrame(root, fg_color="transparent")
-    main_container.pack(fill="both", expand=True, padx=20, pady=15)
+    main_container = ctk.CTkFrame(root, fg_color=COLORS['dark_bg'])
+    main_container.pack(fill="both", expand=True, padx=0, pady=0)
 
-    app = ctk.CTkTabview(main_container, corner_radius=10, 
-                        segmented_button_fg_color="#2b5278",
-                        segmented_button_selected_color="#1e3a5f",
-                        segmented_button_selected_hover_color="#2d5a8f")
-    app.pack(fill="both", expand=True)
+    app = ctk.CTkTabview(main_container, corner_radius=15, 
+                        fg_color=COLORS['dark_card'],
+                        segmented_button_fg_color=COLORS['dark_bg'],
+                        segmented_button_selected_color=COLORS['primary'],
+                        segmented_button_selected_hover_color=COLORS['primary_hover'],
+                        segmented_button_unselected_color=COLORS['dark_card_hover'],
+                        segmented_button_unselected_hover_color=COLORS['dark_border'])
+    app.pack(fill="both", expand=True, padx=25, pady=(15, 20))
+    app._segmented_button.configure(font=("Segoe UI", 13, "bold"))
 
     # ==== TAB 1: Add Frame ====
     tab1 = app.add("  📄 Add Frame  ")
+    tab1.configure(fg_color=COLORS['dark_card'])
     
-    # Create card-style layout
-    card1 = ctk.CTkFrame(tab1, fg_color=("#f0f0f0", "#2a2a2a"), corner_radius=15)
-    card1.pack(fill="both", expand=True, padx=25, pady=20)
+    # Scrollable content
+    tab1_scroll = ctk.CTkScrollableFrame(tab1, fg_color="transparent")
+    tab1_scroll.pack(fill="both", expand=True, padx=10, pady=10)
+    
+    # Header
+    header1 = ctk.CTkFrame(tab1_scroll, fg_color="transparent")
+    header1.pack(fill="x", pady=(0, 15))
+    ctk.CTkLabel(header1, text="Apply Frame Template to Certificates", 
+                 font=("Segoe UI", 20, "bold"), text_color=COLORS['text_primary']).pack(anchor="w")
+    ctk.CTkLabel(header1, text="Add decorative frames to your certificate PDFs in bulk", 
+                 font=("Segoe UI", 11), text_color=COLORS['text_muted']).pack(anchor="w", pady=(3, 0))
     
     # Section 1: Frame PDF
-    section1 = ctk.CTkFrame(card1, fg_color=("#ffffff", "#1e1e1e"), corner_radius=10)
-    section1.pack(fill="x", padx=20, pady=(20, 10))
+    section1 = ctk.CTkFrame(tab1_scroll, fg_color=COLORS['dark_bg'], corner_radius=12, border_width=1, border_color=COLORS['dark_border'])
+    section1.pack(fill="x", pady=(0, 12))
     
-    ctk.CTkLabel(section1, text="Step 1: Select Frame Template", 
-                 font=("Segoe UI", 15, "bold"), anchor="w").pack(fill="x", padx=20, pady=(15, 5))
-    ctk.CTkLabel(section1, text="Choose the PDF frame template to apply to certificates", 
-                 font=("Segoe UI", 10), text_color="gray", anchor="w").pack(fill="x", padx=20, pady=(0, 10))
+    s1_header = ctk.CTkFrame(section1, fg_color="transparent")
+    s1_header.pack(fill="x", padx=20, pady=(15, 10))
+    step1_badge = ctk.CTkFrame(s1_header, fg_color=COLORS['primary'], corner_radius=15, width=30, height=30)
+    step1_badge.pack(side="left")
+    step1_badge.pack_propagate(False)
+    ctk.CTkLabel(step1_badge, text="1", font=("Segoe UI", 12, "bold"), text_color="white").place(relx=0.5, rely=0.5, anchor="center")
+    ctk.CTkLabel(s1_header, text="  Select Frame Template", font=("Segoe UI", 14, "bold"), 
+                 text_color=COLORS['text_primary']).pack(side="left")
     
     frame_entry = ctk.StringVar()
     frame_container = ctk.CTkFrame(section1, fg_color="transparent")
     frame_container.pack(fill="x", padx=20, pady=(0, 15))
     
-    frame_input = ctk.CTkEntry(frame_container, textvariable=frame_entry, height=45, 
-                               placeholder_text="Drag & drop frame PDF here or click browse...",
-                               font=("Segoe UI", 11))
+    frame_input = ctk.CTkEntry(frame_container, textvariable=frame_entry, height=48, 
+                               placeholder_text="📁 Drag & drop frame PDF here or click Browse...",
+                               fg_color=COLORS['dark_input'], border_color=COLORS['dark_border'],
+                               border_width=2, corner_radius=10, font=("Segoe UI", 11))
     frame_input.pack(side="left", fill="x", expand=True, padx=(0, 10))
     frame_input.drop_target_register(DND_FILES)
     frame_input.dnd_bind("<<Drop>>", lambda e: frame_entry.set(root.tk.splitlist(e.data)[0]))
     
-    ctk.CTkButton(frame_container, text="Browse", height=45, width=120,
+    ctk.CTkButton(frame_container, text="📂 Browse", height=48, width=130,
                   command=lambda: frame_entry.set(filedialog.askopenfilename(filetypes=[("PDF", "*.pdf")])),
-                  fg_color="#2b5278", hover_color="#1e3a5f").pack(side="right")
+                  fg_color=COLORS['secondary'], hover_color=COLORS['secondary_hover'],
+                  corner_radius=10, font=("Segoe UI", 12, "bold")).pack(side="right")
     
     # Section 2: Certificate Folder
-    section2 = ctk.CTkFrame(card1, fg_color=("#ffffff", "#1e1e1e"), corner_radius=10)
-    section2.pack(fill="x", padx=20, pady=10)
+    section2 = ctk.CTkFrame(tab1_scroll, fg_color=COLORS['dark_bg'], corner_radius=12, border_width=1, border_color=COLORS['dark_border'])
+    section2.pack(fill="x", pady=(0, 12))
     
-    ctk.CTkLabel(section2, text="Step 2: Select Certificates Folder", 
-                 font=("Segoe UI", 15, "bold"), anchor="w").pack(fill="x", padx=20, pady=(15, 5))
-    ctk.CTkLabel(section2, text="Select folder containing certificate PDFs to process", 
-                 font=("Segoe UI", 10), text_color="gray", anchor="w").pack(fill="x", padx=20, pady=(0, 10))
+    s2_header = ctk.CTkFrame(section2, fg_color="transparent")
+    s2_header.pack(fill="x", padx=20, pady=(15, 10))
+    step2_badge = ctk.CTkFrame(s2_header, fg_color=COLORS['secondary'], corner_radius=15, width=30, height=30)
+    step2_badge.pack(side="left")
+    step2_badge.pack_propagate(False)
+    ctk.CTkLabel(step2_badge, text="2", font=("Segoe UI", 12, "bold"), text_color="white").place(relx=0.5, rely=0.5, anchor="center")
+    ctk.CTkLabel(s2_header, text="  Select Certificates Folder", font=("Segoe UI", 14, "bold"), 
+                 text_color=COLORS['text_primary']).pack(side="left")
     
     cert_entry = ctk.StringVar()
     cert_container = ctk.CTkFrame(section2, fg_color="transparent")
     cert_container.pack(fill="x", padx=20, pady=(0, 15))
     
-    cert_input = ctk.CTkEntry(cert_container, textvariable=cert_entry, height=45,
-                              placeholder_text="Drag & drop certificates folder here or click browse...",
-                              font=("Segoe UI", 11))
+    cert_input = ctk.CTkEntry(cert_container, textvariable=cert_entry, height=48,
+                              placeholder_text="📁 Drag & drop certificates folder here or click Browse...",
+                              fg_color=COLORS['dark_input'], border_color=COLORS['dark_border'],
+                              border_width=2, corner_radius=10, font=("Segoe UI", 11))
     cert_input.pack(side="left", fill="x", expand=True, padx=(0, 10))
     cert_input.drop_target_register(DND_FILES)
     cert_input.dnd_bind("<<Drop>>", lambda e: cert_entry.set(root.tk.splitlist(e.data)[0]))
     
-    ctk.CTkButton(cert_container, text="Browse", height=45, width=120,
+    ctk.CTkButton(cert_container, text="📂 Browse", height=48, width=130,
                   command=lambda: cert_entry.set(filedialog.askdirectory()),
-                  fg_color="#2b5278", hover_color="#1e3a5f").pack(side="right")
+                  fg_color=COLORS['secondary'], hover_color=COLORS['secondary_hover'],
+                  corner_radius=10, font=("Segoe UI", 12, "bold")).pack(side="right")
     
     # Section 3: Output Settings
-    section3 = ctk.CTkFrame(card1, fg_color=("#ffffff", "#1e1e1e"), corner_radius=10)
-    section3.pack(fill="x", padx=20, pady=10)
+    section3 = ctk.CTkFrame(tab1_scroll, fg_color=COLORS['dark_bg'], corner_radius=12, border_width=1, border_color=COLORS['dark_border'])
+    section3.pack(fill="x", pady=(0, 12))
     
-    ctk.CTkLabel(section3, text="Step 3: Output Configuration", 
-                 font=("Segoe UI", 15, "bold"), anchor="w").pack(fill="x", padx=20, pady=(15, 5))
+    s3_header = ctk.CTkFrame(section3, fg_color="transparent")
+    s3_header.pack(fill="x", padx=20, pady=(15, 10))
+    step3_badge = ctk.CTkFrame(s3_header, fg_color=COLORS['success'], corner_radius=15, width=30, height=30)
+    step3_badge.pack(side="left")
+    step3_badge.pack_propagate(False)
+    ctk.CTkLabel(step3_badge, text="3", font=("Segoe UI", 12, "bold"), text_color="white").place(relx=0.5, rely=0.5, anchor="center")
+    ctk.CTkLabel(s3_header, text="  Output Configuration", font=("Segoe UI", 14, "bold"), 
+                 text_color=COLORS['text_primary']).pack(side="left")
     
     save_folder_entry = ctk.StringVar()
     output_container = ctk.CTkFrame(section3, fg_color="transparent")
-    output_container.pack(fill="x", padx=20, pady=(10, 10))
+    output_container.pack(fill="x", padx=20, pady=(0, 8))
     
-    ctk.CTkLabel(output_container, text="Output Folder:", 
-                 font=("Segoe UI", 11), width=120, anchor="w").pack(side="left", padx=(0, 10))
-    ctk.CTkEntry(output_container, textvariable=save_folder_entry, height=40,
+    ctk.CTkLabel(output_container, text="Output Folder", font=("Segoe UI", 11, "bold"), 
+                 text_color=COLORS['text_secondary'], width=110, anchor="w").pack(side="left")
+    ctk.CTkEntry(output_container, textvariable=save_folder_entry, height=42,
                  placeholder_text="Select destination folder...",
-                 font=("Segoe UI", 10)).pack(side="left", fill="x", expand=True, padx=(0, 10))
-    ctk.CTkButton(output_container, text="Browse", height=40, width=100,
+                 fg_color=COLORS['dark_input'], border_color=COLORS['dark_border'],
+                 border_width=2, corner_radius=10, font=("Segoe UI", 10)).pack(side="left", fill="x", expand=True, padx=(0, 10))
+    ctk.CTkButton(output_container, text="Browse", height=42, width=100,
                   command=lambda: save_folder_entry.set(filedialog.askdirectory()),
-                  fg_color="#2b5278", hover_color="#1e3a5f").pack(side="right")
+                  fg_color=COLORS['dark_card_hover'], hover_color=COLORS['dark_border'],
+                  corner_radius=10, font=("Segoe UI", 11, "bold")).pack(side="right")
     
     file_name_entry = ctk.StringVar()
     today_str = datetime.now().strftime("%d-%m-%Y")
@@ -432,30 +529,31 @@ if __name__ == "__main__":
     filename_container = ctk.CTkFrame(section3, fg_color="transparent")
     filename_container.pack(fill="x", padx=20, pady=(0, 15))
     
-    ctk.CTkLabel(filename_container, text="Output Filename:", 
-                 font=("Segoe UI", 11), width=120, anchor="w").pack(side="left", padx=(0, 10))
-    ctk.CTkEntry(filename_container, textvariable=file_name_entry, height=40,
-                 font=("Segoe UI", 10)).pack(side="left", fill="x", expand=True)
+    ctk.CTkLabel(filename_container, text="Filename", font=("Segoe UI", 11, "bold"), 
+                 text_color=COLORS['text_secondary'], width=110, anchor="w").pack(side="left")
+    ctk.CTkEntry(filename_container, textvariable=file_name_entry, height=42,
+                 fg_color=COLORS['dark_input'], border_color=COLORS['dark_border'],
+                 border_width=2, corner_radius=10, font=("Segoe UI", 10)).pack(side="left", fill="x", expand=True)
     
-    # Action Button for Tab 1 - Place it RIGHT AFTER output settings
-    action_button_frame1 = ctk.CTkFrame(section3, fg_color="transparent")
-    action_button_frame1.pack(fill="x", padx=20, pady=(15, 15))
+    # Action & Progress Section
+    action_section = ctk.CTkFrame(tab1_scroll, fg_color=COLORS['dark_bg'], corner_radius=12, border_width=2, border_color=COLORS['primary'])
+    action_section.pack(fill="x", pady=(0, 10))
     
-    ctk.CTkButton(action_button_frame1, text="▶  Start Processing", command=lambda: run_merge(), 
-                  height=55, width=250, fg_color="#4CAF50", hover_color="#45a049",
-                  font=("Segoe UI", 15, "bold"), corner_radius=10).pack()
+    action_inner = ctk.CTkFrame(action_section, fg_color="transparent")
+    action_inner.pack(fill="x", padx=20, pady=20)
     
-    # Progress Section
-    progress_section = ctk.CTkFrame(card1, fg_color="transparent")
-    progress_section.pack(fill="x", padx=20, pady=(10, 20))
-    
-    progress_bar = ctk.CTkProgressBar(progress_section, height=25, corner_radius=10)
+    progress_bar = ctk.CTkProgressBar(action_inner, height=10, corner_radius=5,
+                                       fg_color=COLORS['dark_border'], progress_color=COLORS['primary'])
     progress_bar.set(0)
-    progress_bar.pack(fill="x", pady=(0, 5))
+    progress_bar.pack(fill="x", pady=(0, 10))
     
-    progress_label1 = ctk.CTkLabel(progress_section, text="Ready to process", 
-                                   font=("Segoe UI", 10), text_color="gray")
-    progress_label1.pack()
+    progress_label1 = ctk.CTkLabel(action_inner, text="Ready to process • Select files and click Start", 
+                                   font=("Segoe UI", 11), text_color=COLORS['text_muted'])
+    progress_label1.pack(pady=(0, 15))
+    
+    ctk.CTkButton(action_inner, text="▶  Start Processing", command=lambda: run_merge(), 
+                  height=55, width=280, fg_color=COLORS['success'], hover_color=COLORS['success_hover'],
+                  font=("Segoe UI", 16, "bold"), corner_radius=12).pack()
     
     def run_merge():
         frame = frame_entry.get()
@@ -496,49 +594,63 @@ if __name__ == "__main__":
 
     # ==== TAB 2: Sort by SR/SER ====
     tab2 = app.add("  🔢 Sort by SR/SER  ")
+    tab2.configure(fg_color=COLORS['dark_card'])
     
-    card2 = ctk.CTkFrame(tab2, fg_color=("#f0f0f0", "#2a2a2a"), corner_radius=15)
-    card2.pack(fill="both", expand=True, padx=25, pady=20)
+    # Scrollable content
+    tab2_scroll = ctk.CTkScrollableFrame(tab2, fg_color="transparent")
+    tab2_scroll.pack(fill="both", expand=True, padx=10, pady=10)
+    
+    # Header
+    header2 = ctk.CTkFrame(tab2_scroll, fg_color="transparent")
+    header2.pack(fill="x", pady=(0, 15))
+    ctk.CTkLabel(header2, text="Sort Certificates by SR/SER Numbers", 
+                 font=("Segoe UI", 20, "bold"), text_color=COLORS['text_primary']).pack(anchor="w")
+    ctk.CTkLabel(header2, text="Automatically organize certificates by SR or SER reference (supports sr, SR, Sr, SER, ser, etc.)", 
+                 font=("Segoe UI", 11), text_color=COLORS['text_muted']).pack(anchor="w", pady=(3, 0))
     
     # Input Section
-    input_section = ctk.CTkFrame(card2, fg_color=("#ffffff", "#1e1e1e"), corner_radius=10)
-    input_section.pack(fill="x", padx=20, pady=(20, 15))
+    input_section = ctk.CTkFrame(tab2_scroll, fg_color=COLORS['dark_bg'], corner_radius=12, border_width=1, border_color=COLORS['dark_border'])
+    input_section.pack(fill="x", pady=(0, 12))
     
-    ctk.CTkLabel(input_section, text="Step 1: Select Source & Destination", 
-                 font=("Segoe UI", 15, "bold"), anchor="w").pack(fill="x", padx=20, pady=(15, 10))
+    ctk.CTkLabel(input_section, text="📁 Source & Destination", 
+                 font=("Segoe UI", 14, "bold"), text_color=COLORS['text_primary']).pack(fill="x", padx=20, pady=(15, 10))
     
     cert_sr_entry = ctk.StringVar()
     sr_input_container = ctk.CTkFrame(input_section, fg_color="transparent")
-    sr_input_container.pack(fill="x", padx=20, pady=(0, 10))
+    sr_input_container.pack(fill="x", padx=20, pady=(0, 8))
     
-    ctk.CTkLabel(sr_input_container, text="Certificates:", 
-                 font=("Segoe UI", 11), width=100, anchor="w").pack(side="left", padx=(0, 10))
-    ctk.CTkEntry(sr_input_container, textvariable=cert_sr_entry, height=40,
+    ctk.CTkLabel(sr_input_container, text="Certificates", 
+                 font=("Segoe UI", 11, "bold"), text_color=COLORS['text_secondary'], width=100, anchor="w").pack(side="left")
+    ctk.CTkEntry(sr_input_container, textvariable=cert_sr_entry, height=42,
                  placeholder_text="Select folder with certificates...",
-                 font=("Segoe UI", 10)).pack(side="left", fill="x", expand=True, padx=(0, 10))
-    ctk.CTkButton(sr_input_container, text="Browse", height=40, width=100,
+                 fg_color=COLORS['dark_input'], border_color=COLORS['dark_border'],
+                 border_width=2, corner_radius=10, font=("Segoe UI", 10)).pack(side="left", fill="x", expand=True, padx=(0, 10))
+    ctk.CTkButton(sr_input_container, text="Browse", height=42, width=100,
                   command=lambda: cert_sr_entry.set(filedialog.askdirectory()),
-                  fg_color="#2b5278", hover_color="#1e3a5f").pack(side="right")
+                  fg_color=COLORS['secondary'], hover_color=COLORS['secondary_hover'],
+                  corner_radius=10, font=("Segoe UI", 11, "bold")).pack(side="right")
     
     save_sr_folder = ctk.StringVar()
     sr_output_container = ctk.CTkFrame(input_section, fg_color="transparent")
     sr_output_container.pack(fill="x", padx=20, pady=(0, 15))
     
-    ctk.CTkLabel(sr_output_container, text="Output:", 
-                 font=("Segoe UI", 11), width=100, anchor="w").pack(side="left", padx=(0, 10))
-    ctk.CTkEntry(sr_output_container, textvariable=save_sr_folder, height=40,
+    ctk.CTkLabel(sr_output_container, text="Output", 
+                 font=("Segoe UI", 11, "bold"), text_color=COLORS['text_secondary'], width=100, anchor="w").pack(side="left")
+    ctk.CTkEntry(sr_output_container, textvariable=save_sr_folder, height=42,
                  placeholder_text="Select output folder...",
-                 font=("Segoe UI", 10)).pack(side="left", fill="x", expand=True, padx=(0, 10))
-    ctk.CTkButton(sr_output_container, text="Browse", height=40, width=100,
+                 fg_color=COLORS['dark_input'], border_color=COLORS['dark_border'],
+                 border_width=2, corner_radius=10, font=("Segoe UI", 10)).pack(side="left", fill="x", expand=True, padx=(0, 10))
+    ctk.CTkButton(sr_output_container, text="Browse", height=42, width=100,
                   command=lambda: save_sr_folder.set(filedialog.askdirectory()),
-                  fg_color="#2b5278", hover_color="#1e3a5f").pack(side="right")
+                  fg_color=COLORS['secondary'], hover_color=COLORS['secondary_hover'],
+                  corner_radius=10, font=("Segoe UI", 11, "bold")).pack(side="right")
     
     # SR Selection Section
-    sr_section = ctk.CTkFrame(card2, fg_color=("#ffffff", "#1e1e1e"), corner_radius=10)
-    sr_section.pack(fill="both", expand=True, padx=20, pady=(0, 15))
+    sr_section = ctk.CTkFrame(tab2_scroll, fg_color=COLORS['dark_bg'], corner_radius=12, border_width=1, border_color=COLORS['dark_border'])
+    sr_section.pack(fill="both", expand=True, pady=(0, 12))
     
-    ctk.CTkLabel(sr_section, text="Step 2: Select SR/SER Numbers", 
-                 font=("Segoe UI", 15, "bold"), anchor="w").pack(fill="x", padx=20, pady=(15, 5))
+    ctk.CTkLabel(sr_section, text="🔍 SR/SER Numbers Found", 
+                 font=("Segoe UI", 14, "bold"), text_color=COLORS['text_primary']).pack(fill="x", padx=20, pady=(15, 5))
     
     sr_data = {}
     
@@ -637,24 +749,26 @@ if __name__ == "__main__":
     process_sr_button.pack(side="right", padx=0)
     
     # Scrollable SR List
-    scrollable_frame = ctk.CTkScrollableFrame(sr_section, height=250,
-                                              fg_color=("#fafafa", "#1a1a1a"),
-                                              corner_radius=8)
+    scrollable_frame = ctk.CTkScrollableFrame(sr_section, height=200,
+                                              fg_color=COLORS['dark_input'],
+                                              corner_radius=10)
     scrollable_frame.pack(fill="both", expand=True, padx=20, pady=(0, 15))
     
     # Progress Section
-    progress_section2 = ctk.CTkFrame(card2, fg_color="transparent")
-    progress_section2.pack(fill="x", padx=20, pady=(0, 15))
+    progress_section2 = ctk.CTkFrame(tab2_scroll, fg_color=COLORS['dark_bg'], corner_radius=12, border_width=2, border_color=COLORS['primary'])
+    progress_section2.pack(fill="x", pady=(0, 10))
     
-    progress_bar2 = ctk.CTkProgressBar(progress_section2, height=25, corner_radius=10)
+    progress_inner2 = ctk.CTkFrame(progress_section2, fg_color="transparent")
+    progress_inner2.pack(fill="x", padx=20, pady=20)
+    
+    progress_bar2 = ctk.CTkProgressBar(progress_inner2, height=10, corner_radius=5,
+                                        fg_color=COLORS['dark_border'], progress_color=COLORS['primary'])
     progress_bar2.set(0)
-    progress_bar2.pack(fill="x", pady=(0, 5))
+    progress_bar2.pack(fill="x", pady=(0, 10))
     
-    progress_label2 = ctk.CTkLabel(progress_section2, text="Ready to process", 
-                                   font=("Segoe UI", 10), text_color="gray")
+    progress_label2 = ctk.CTkLabel(progress_inner2, text="Ready to process • Select SR/SER numbers and click Start", 
+                                   font=("Segoe UI", 11), text_color=COLORS['text_muted'])
     progress_label2.pack()
-    
-    # Remove the old action_frame2 and process_sr_button creation as it's now in control panel
 
     def run_merge_by_sr():
         folder = cert_sr_entry.get()
@@ -703,32 +817,35 @@ if __name__ == "__main__":
             progress_label2.configure(text=f"✓ Successfully processed {count} SR/SER numbers!", text_color="#4CAF50")
             messagebox.showinfo("Success", f"Successfully processed {count} SR/SER numbers!\n\nFiles saved in:\n{save_to}")
 
-        threading.Thread(target=process_thread, daemon=True).start()
-    
-    # Connect the button command
-    process_sr_button.configure(command=run_merge_by_sr)
 
     # ==== TAB 3: Merge PDFs ====
     tab3 = app.add("  📑 Merge PDFs  ")
+    tab3.configure(fg_color=COLORS['dark_card'])
     
-    card3 = ctk.CTkFrame(tab3, fg_color=("#f0f0f0", "#2a2a2a"), corner_radius=15)
-    card3.pack(fill="both", expand=True, padx=25, pady=20)
+    # Scrollable content
+    tab3_scroll = ctk.CTkScrollableFrame(tab3, fg_color="transparent")
+    tab3_scroll.pack(fill="both", expand=True, padx=10, pady=10)
     
     # Header
-    ctk.CTkLabel(card3, text="Combine Multiple PDF Files", 
-                 font=("Segoe UI", 18, "bold")).pack(pady=(20, 5))
-    ctk.CTkLabel(card3, text="Add PDF files in the order you want them merged", 
-                 font=("Segoe UI", 11), text_color="gray").pack(pady=(0, 15))
+    header3 = ctk.CTkFrame(tab3_scroll, fg_color="transparent")
+    header3.pack(fill="x", pady=(0, 15))
+    ctk.CTkLabel(header3, text="Quick PDF Merge", 
+                 font=("Segoe UI", 20, "bold"), text_color=COLORS['text_primary']).pack(anchor="w")
+    ctk.CTkLabel(header3, text="Combine multiple PDF files into one document - drag to reorder", 
+                 font=("Segoe UI", 11), text_color=COLORS['text_muted']).pack(anchor="w", pady=(3, 0))
     
     pdf_files_list = []
     
     # File Management Section
-    file_section = ctk.CTkFrame(card3, fg_color=("#ffffff", "#1e1e1e"), corner_radius=10)
-    file_section.pack(fill="both", expand=True, padx=20, pady=(0, 10))
+    file_section = ctk.CTkFrame(tab3_scroll, fg_color=COLORS['dark_bg'], corner_radius=12, border_width=1, border_color=COLORS['dark_border'])
+    file_section.pack(fill="both", expand=True, pady=(0, 12))
     
     # Control buttons
-    control_bar = ctk.CTkFrame(file_section, fg_color="transparent")
-    control_bar.pack(fill="x", padx=20, pady=(15, 10))
+    control_bar = ctk.CTkFrame(file_section, fg_color=COLORS['dark_card_hover'], corner_radius=10)
+    control_bar.pack(fill="x", padx=15, pady=(15, 10))
+    
+    control_inner = ctk.CTkFrame(control_bar, fg_color="transparent")
+    control_inner.pack(fill="x", padx=12, pady=10)
     
     def add_pdf_files():
         files = filedialog.askopenfilenames(
@@ -740,28 +857,43 @@ if __name__ == "__main__":
                 pdf_files_list.append(file)
         update_files_display()
     
+    def add_folder_pdfs():
+        folder = filedialog.askdirectory(title="Select Folder with PDFs")
+        if folder:
+            for f in sorted(os.listdir(folder)):
+                if f.lower().endswith('.pdf'):
+                    full_path = os.path.join(folder, f)
+                    if full_path not in pdf_files_list:
+                        pdf_files_list.append(full_path)
+            update_files_display()
+    
     def clear_all_files():
         if pdf_files_list:
             if messagebox.askyesno("Confirm", "Remove all files from the list?"):
                 pdf_files_list.clear()
                 update_files_display()
     
-    ctk.CTkButton(control_bar, text="➕ Add Files", command=add_pdf_files,
-                  height=40, width=140, fg_color="#2196F3", hover_color="#1976D2",
-                  font=("Segoe UI", 12, "bold")).pack(side="left", padx=(0, 10))
+    ctk.CTkButton(control_inner, text="➕ Add Files", command=add_pdf_files,
+                  height=40, width=130, fg_color=COLORS['primary'], hover_color=COLORS['primary_hover'],
+                  corner_radius=10, font=("Segoe UI", 12, "bold")).pack(side="left", padx=(0, 8))
     
-    ctk.CTkButton(control_bar, text="🗑 Clear All", command=clear_all_files,
-                  height=40, width=120, fg_color="#f44336", hover_color="#d32f2f").pack(side="left", padx=(0, 10))
+    ctk.CTkButton(control_inner, text="📁 Add Folder", command=add_folder_pdfs,
+                  height=40, width=130, fg_color=COLORS['secondary'], hover_color=COLORS['secondary_hover'],
+                  corner_radius=10, font=("Segoe UI", 12, "bold")).pack(side="left", padx=(0, 8))
     
-    files_count_label = ctk.CTkLabel(control_bar, text="0 files selected", 
-                                     font=("Segoe UI", 11, "bold"))
-    files_count_label.pack(side="left", padx=15)
+    ctk.CTkButton(control_inner, text="🗑 Clear All", command=clear_all_files,
+                  height=40, width=110, fg_color=COLORS['danger'], hover_color=COLORS['danger_hover'],
+                  corner_radius=10, font=("Segoe UI", 12, "bold")).pack(side="left")
+    
+    files_count_label = ctk.CTkLabel(control_inner, text="0 files", 
+                                     font=("Segoe UI", 12, "bold"), text_color=COLORS['accent'])
+    files_count_label.pack(side="right", padx=10)
     
     # Files display
-    files_display_frame = ctk.CTkScrollableFrame(file_section, height=200,
-                                                  fg_color=("#fafafa", "#1a1a1a"),
-                                                  corner_radius=8)
-    files_display_frame.pack(fill="both", expand=True, padx=20, pady=(0, 15))
+    files_display_frame = ctk.CTkScrollableFrame(file_section, height=180,
+                                                  fg_color=COLORS['dark_input'],
+                                                  corner_radius=10)
+    files_display_frame.pack(fill="both", expand=True, padx=15, pady=(0, 15))
     
     def update_files_display():
         for widget in files_display_frame.winfo_children():
@@ -838,68 +970,62 @@ if __name__ == "__main__":
         files_count_label.configure(text=f"{count} file{'s' if count != 1 else ''} selected")
     
     # Output section
-    output_section3 = ctk.CTkFrame(card3, fg_color=("#ffffff", "#1e1e1e"), corner_radius=10)
-    output_section3.pack(fill="x", padx=20, pady=(0, 15))
+    output_section3 = ctk.CTkFrame(tab3_scroll, fg_color=COLORS['dark_bg'], corner_radius=12, border_width=1, border_color=COLORS['dark_border'])
+    output_section3.pack(fill="x", pady=(0, 12))
     
-    ctk.CTkLabel(output_section3, text="Output Settings", 
-                 font=("Segoe UI", 13, "bold"), anchor="w").pack(fill="x", padx=20, pady=(15, 10))
+    ctk.CTkLabel(output_section3, text="📄 Output Settings", 
+                 font=("Segoe UI", 14, "bold"), text_color=COLORS['text_primary']).pack(fill="x", padx=20, pady=(15, 10))
     
     merge_output_var = ctk.StringVar()
     today_str = datetime.now().strftime("%d-%m-%Y")
     merge_output_var.set(f"Merged-PDF-{today_str}.pdf")
     
     filename_row = ctk.CTkFrame(output_section3, fg_color="transparent")
-    filename_row.pack(fill="x", padx=20, pady=(0, 10))
+    filename_row.pack(fill="x", padx=20, pady=(0, 8))
     
-    ctk.CTkLabel(filename_row, text="Filename:", 
-                 font=("Segoe UI", 11), width=100, anchor="w").pack(side="left", padx=(0, 10))
-    ctk.CTkEntry(filename_row, textvariable=merge_output_var, height=40,
-                 font=("Segoe UI", 10)).pack(side="left", fill="x", expand=True)
+    ctk.CTkLabel(filename_row, text="Filename", 
+                 font=("Segoe UI", 11, "bold"), text_color=COLORS['text_secondary'], width=100, anchor="w").pack(side="left")
+    ctk.CTkEntry(filename_row, textvariable=merge_output_var, height=42,
+                 fg_color=COLORS['dark_input'], border_color=COLORS['dark_border'],
+                 border_width=2, corner_radius=10, font=("Segoe UI", 10)).pack(side="left", fill="x", expand=True)
     
     merge_output_folder = ctk.StringVar()
     
     folder_row = ctk.CTkFrame(output_section3, fg_color="transparent")
     folder_row.pack(fill="x", padx=20, pady=(0, 15))
     
-    ctk.CTkLabel(folder_row, text="Location:", 
-                 font=("Segoe UI", 11), width=100, anchor="w").pack(side="left", padx=(0, 10))
+    ctk.CTkLabel(folder_row, text="Location", 
+                 font=("Segoe UI", 11, "bold"), text_color=COLORS['text_secondary'], width=100, anchor="w").pack(side="left")
     
-    output_display = ctk.CTkLabel(folder_row, text="No location selected", 
-                                  font=("Segoe UI", 10), text_color="gray", anchor="w",
-                                  fg_color=("#f0f0f0", "#2d2d2d"), corner_radius=5, height=40)
-    output_display.pack(side="left", fill="x", expand=True, padx=(0, 10), pady=0)
+    ctk.CTkEntry(folder_row, textvariable=merge_output_folder, height=42,
+                 placeholder_text="Select output folder...",
+                 fg_color=COLORS['dark_input'], border_color=COLORS['dark_border'],
+                 border_width=2, corner_radius=10, font=("Segoe UI", 10)).pack(side="left", fill="x", expand=True, padx=(0, 10))
     
-    def select_output_location():
-        folder = filedialog.askdirectory(title="Select Output Location")
-        if folder:
-            merge_output_folder.set(folder)
-            display_path = folder
-            if len(display_path) > 70:
-                display_path = "..." + display_path[-67:]
-            output_display.configure(text=f"  {display_path}", text_color="white")
+    ctk.CTkButton(folder_row, text="Browse", 
+                  command=lambda: merge_output_folder.set(filedialog.askdirectory(title="Select Output Location")), 
+                  height=42, width=100, fg_color=COLORS['secondary'], hover_color=COLORS['secondary_hover'],
+                  corner_radius=10, font=("Segoe UI", 11, "bold")).pack(side="right")
     
-    ctk.CTkButton(folder_row, text="Browse", command=select_output_location, 
-                  height=40, width=100, fg_color="#2b5278", hover_color="#1e3a5f").pack(side="right")
+    # Action & Progress Section
+    action_section3 = ctk.CTkFrame(tab3_scroll, fg_color=COLORS['dark_bg'], corner_radius=12, border_width=2, border_color=COLORS['purple'])
+    action_section3.pack(fill="x", pady=(0, 10))
     
-    # Action Button for Tab 3 - Place it RIGHT AFTER output settings
-    action_button_frame3 = ctk.CTkFrame(output_section3, fg_color="transparent")
-    action_button_frame3.pack(fill="x", padx=20, pady=(15, 15))
+    action_inner3 = ctk.CTkFrame(action_section3, fg_color="transparent")
+    action_inner3.pack(fill="x", padx=20, pady=20)
     
-    ctk.CTkButton(action_button_frame3, text="▶  Merge PDFs", command=lambda: run_merge_pdfs(), 
-                  height=55, width=250, fg_color="#6A4C93", hover_color="#553A7A",
-                  font=("Segoe UI", 15, "bold"), corner_radius=10).pack()
-    
-    # Progress section
-    progress_section3 = ctk.CTkFrame(card3, fg_color="transparent")
-    progress_section3.pack(fill="x", padx=20, pady=(10, 15))
-    
-    progress_bar3 = ctk.CTkProgressBar(progress_section3, height=25, corner_radius=10)
+    progress_bar3 = ctk.CTkProgressBar(action_inner3, height=10, corner_radius=5,
+                                        fg_color=COLORS['dark_border'], progress_color=COLORS['purple'])
     progress_bar3.set(0)
-    progress_bar3.pack(fill="x", pady=(0, 5))
+    progress_bar3.pack(fill="x", pady=(0, 10))
     
-    progress_label3 = ctk.CTkLabel(progress_section3, text="Ready to merge", 
-                                   font=("Segoe UI", 10), text_color="gray")
-    progress_label3.pack()
+    progress_label3 = ctk.CTkLabel(action_inner3, text="Ready to merge • Add files and click Merge", 
+                                   font=("Segoe UI", 11), text_color=COLORS['text_muted'])
+    progress_label3.pack(pady=(0, 15))
+    
+    ctk.CTkButton(action_inner3, text="▶  Merge PDFs", command=lambda: run_merge_pdfs(), 
+                  height=55, width=280, fg_color=COLORS['purple'], hover_color=COLORS['purple_hover'],
+                  font=("Segoe UI", 16, "bold"), corner_radius=12).pack()
     
     def run_merge_pdfs():
         if not pdf_files_list:
@@ -966,12 +1092,12 @@ if __name__ == "__main__":
     update_files_display()
 
     # ==== Enhanced Footer ====
-    footer = ctk.CTkFrame(root, fg_color=("#2b5278", "#1e3a5f"), height=50, corner_radius=0)
+    footer = ctk.CTkFrame(root, fg_color=COLORS['header_bg'], height=45, corner_radius=0)
     footer.pack(fill="x", side="bottom", padx=0, pady=0)
     footer.pack_propagate(False)
     
     current_year = datetime.now().year
-    ctk.CTkLabel(footer, text=f"© {current_year} Sama Karbala Company • All Rights Reserved • Central Poultry Lab", 
-                 text_color="#B0C4DE", font=("Segoe UI", 10)).pack(pady=15)
+    ctk.CTkLabel(footer, text=f" {current_year} Sama Karbala Company  •  Central Poultry Lab  •  All Rights Reserved", 
+                 text_color=COLORS['text_muted'], font=("Segoe UI", 10)).pack(pady=12)
 
     root.mainloop()
