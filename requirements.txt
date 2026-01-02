@@ -1,0 +1,4 @@
+customtkinter
+PyMuPDF
+tkinterdnd2
+pyinstaller
